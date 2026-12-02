@@ -52,15 +52,7 @@ using u16 = uint16_t;
 using i8  =   int8_t;
 using u8  =  uint8_t;
 
-
-#if defined(__linux__)
-constexpr auto fseek_64_all_platforms = fseeko64;
-#elif defined(WIN32)
-constexpr auto fseek_64_all_platforms = _fseeki64;
-#elif defined(__APPLE__)
 constexpr auto fseek_64_all_platforms = fseeko;
-#endif
-
 
 struct MemoryData {
 	size_t virtual_total = 0;
